@@ -1,67 +1,106 @@
-# 胃嗳气成因报告与 SGB 气流动态演示
+## 2026年胃嗳气成因与诊疗方案调研
 
-本仓库包含《胃嗳气成因》配图报告、40 件真实解剖网格、Blender 建模工程、气流制作脚本，以及可交互的 Three.js 演示与录制工具。
+太长不看版本：
 
-## 交互演示
+​	绝大部分胃嗳气是由**错误的呼吸模式**直接导致，医院常规的抑酸或精神类药物，不如包括腹式呼吸在内的行为疗法有效。
 
-![SGB 交互演示预览](assets/interactive-preview.gif)
+------
 
-- **在线交互**：访问 [https://zzzagreus.github.io/sgb-belching-report/](https://zzzagreus.github.io/sgb-belching-report/)（GitHub Pages）。
-- **离线交互**：下载 [`offline/SGB气流动态演示台_离线单文件.html`](offline/SGB气流动态演示台_离线单文件.html)，用新版 Chrome 或 Edge 双击打开，不需要服务器。
-- **交互源码**：见 [`app/`](app/)；Pages 成品见 [`docs/`](docs/)。
+0. 正常健康的呼吸模型
 
-### 操作
+<div align="center">
+  <img src="图1.gif" alt="图1" width="49%" />
+  <img src="图2.gif" alt="图2" width="49%" />
+</div>
+<p align="center"><strong>正常呼吸示意图。</strong></p>
 
-- 入口：口／鼻。
-- 方向：吸气／呼气／呼吸；呼吸循环为 9 秒，单吸或单呼时膈肌保持对应状态。
-- 机制：SBG 开／关，保留当前入口和方向。
-- 正常气流：绿色为吸气、蓝色为呼气；SBG：红色为吸入食管、橙色为排出。
-- 拖动旋转，滚轮缩放，右键平移；【手型移动】开启后左键平移。
-- 支持镜头预设、纯净画面、WebM 录制及 3 秒 GIF 导出。
 
-## 最终报告
+​	如上图所示，气体经由口腔或鼻腔进入咽部，最后抵达包含气门，食道口的“分岔路口”。
+​     呼吸时，食道（动图中红色管道）会关闭。肺部下方的膈肌会收缩，肺部体积变大，下方压强小，形成负压，气体顺势进入气道（动图中蓝色管道）。
 
-配图报告位于 [`report/2026年胃嗳气成因与诊疗方案调研.md`](report/2026年胃嗳气成因与诊疗方案调研.md)。图 1、图 2 并排展示正常鼻／口呼吸，图 3 展示 SGB 气流模式；报告末尾已附模型来源与许可说明。
+1. 错误的呼吸模式
 
-## 目录
+<div align="center">
+  <img src="图3.gif" alt="图3：错误呼吸模式与SGB气流示意" width="72%" />
+</div>
+<p align="center"><strong>胃上嗳气（SGB）示意。</strong></p>
 
-| 路径 | 内容 |
-|---|---|
-| `report/` | 最终报告与三张 GIF 图注 |
-| `model/` | Blender 工程、修正版 GLB、40 件 STL、标准图与制作脚本 |
-| `animations/` | 四段正式 GIF 与 MP4 |
-| `app/` | Three.js 交互源码、依赖清单与离线打包脚本 |
-| `docs/` | 可部署到 GitHub Pages 的交互成品 |
-| `offline/` | 内嵌模型与 Worker 的单文件离线应用 |
-| `assets/` | README 预览素材 |
+   ​	如图3所示，若气体没进入气道（蓝色），而是进入食道（红色），则会被胸腹肌肉快速弹回，一般不会进入胃部。这就是大部分胃嗳气的成因。也就是，你嗳气时突出的气体，大部分并不来自于胃部。而是你刚吸进去的气体。
 
-原始 PNG 帧缓存未纳入仓库；可通过 `model/制作脚本/` 与 `animations/` 中的正式成果复现。所有大型单文件均低于 GitHub 的 100 MB 单文件限制。
+2. 正常人的打嗝
 
-## 本地运行交互源码
+   ​	当你吃得太饱，或者喝了啤酒，可乐等容易产生气体的饮品时，有时胃部会因为气体太多，将一部分气体通过食道从上方挤出去。此为偶发现象，频率低，持续时间短，不是病理性表现。
 
-```bash
-cd app
-npm ci
-npm run dev
-```
+Q1：怎么才算胃嗳气？
 
-构建与重新生成离线单文件：
+​	每周超过三天，持续超过3个月，无法自主控制的受迫吐气视为非健康的频繁嗳气。气体通过食管进入口腔排出。
 
-```bash
-npm run build
-python3 scripts/build_offline.py
-```
+Q2：胃嗳气和反酸有没关系？原理是什么？
 
-脚本已使用仓库相对路径，可直接在本仓库目录中运行。
+​	强相关。大部分频繁嗳气患者有食管反流症。在大部分情况下，反酸是嗳气的诱因，但不是直接作用因素。
 
-## 模型来源与许可
+​	如图3胃嗳气患者吐出的气体并非来自胃部，而是原本该进入肺部，但因为错误的呼吸模式而进入食道的气体。这一模型已经在国际标准上取得多方认证：
+​	罗马IV：https://theromefoundation.org/rome-iv/rome-iv-criteria/
+​	罗马V（2026）：https://theromefoundation.org/rome-v-criteria/
+​	AGA临床实践更新（2023）：https://pubmed.ncbi.nlm.nih.gov/37452811/
 
-解剖网格来自 **BodyParts3D / Anatomography 3.0**，版权方为 The Database Center for Life Science（DBCLS），许可为 **CC BY-SA 2.1 Japan**。
+Q3：在医院一般开什么药/给什么治疗方案？
 
-> BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan
+​	国内西医目前没有共识性的嗳气诊疗指南。
+​	《嗳气中医诊疗专家共识（2023）》，《2022中国功能性消化不良诊治专家共识》，均未见清晰明确的诊疗指南。《中国GERD多学科诊疗共识》中提到 pH-阻抗可鉴别胃嗳气/胃上嗳气。但提供了鉴别方法，没有给出治疗方案。
+
+​	《中国大百科全书》中直接引用了Q2提到的国际标准罗马Ⅳ的内容。	
+
+​	绝大多数仍以消炎药，抑酸药为主。
+
+​	> 原文此处引用了一张本机图片，但图片文件未随源材料提供，暂未收录。
+
+​	国际上，美国胃肠病协会（AGA）于2023年更新了对嗳气的行为疗法指导。明确以认知行为疗法、膈式呼吸训练、言语治疗为主，必要时联用中枢神经调节剂。【[AGA Clinical Practice Update on Evaluation and Management of Belching, Abdominal Bloating, and Distention: Expert Review - PubMed](https://pubmed.ncbi.nlm.nih.gov/37452811/)】
+
+​	根据本人就医体验，抑酸药对长期改善胃嗳气作用不大。
+
+Q4：呼吸疗法改善嗳气的原理？锻炼有用吗？
+
+​	本人在不同时期，规律进行过长跑，羽毛球训练。均对嗳气无改善。虽然锻炼时无感。但锻炼后仍嗳气。
+​	腹式呼吸可以帮助你通过主动的调节，恢复健康的呼吸模式，从而避免嗳气。
+
+Q5：怎么通过呼吸练习改善？
+
+​	最简单的练腹式呼吸的办法：平躺在床上，一只手放在胸口，一只手放在肚子上。练习呼吸时只有肚子起伏，胸口平静。也可以同时用牙齿顶住上颚，效果更好。
+
+Q6：与焦虑的关系？
+
+​	焦虑引发的长期神经紊乱很可能是形成错误肌肉习惯的诱因。但其中相关性难以通过统计结果量化。
+​	心态可以结合冥想练习改变。另外远离压力源，转移注意力也很重要。
+
+---
+
+## 附录：模型与动画来源
+
+本报告中的解剖模型与气流演示图基于 **BodyParts3D / Anatomography 3.0** 制作。原始几何由真实成年男性全身 MRI 的 2 mm 层厚分割数据构建，来源为 The Database Center for Life Science（DBCLS）。
+
+**署名与许可：** BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan（CC BY-SA 2.1 Japan）。
 
 - 项目主页：http://lifesciencedb.jp/bp3d/
-- 数据镜像：https://github.com/Kevin-Mattheus-Moerman/BodyParts3D
-- 许可全文：https://creativecommons.org/licenses/by-sa/2.1/jp/
+- 数据镜像与格式说明：https://github.com/Kevin-Mattheus-Moerman/BodyParts3D
+- 许可说明：http://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+- 许可证全文：https://creativecommons.org/licenses/by-sa/2.1/jp/
 
-原始 FMA 编号与独立网格保留在 `model/源文件STL/`。上呼吸道示意管、软腭、会厌、声门、UES、阀门和箭头为项目自建几何。模型用于结构和气流方向示意，不用于诊断、治疗决策或生理数值验证。详见 [`CREDITS.md`](CREDITS.md)。
+本报告使用其中 40 件解剖网格，包括气管、支气管树、双肺五叶、膈肌、食管、胃，以及头颈骨骼和软骨锚点；原始 FMA 编号与独立网格均保留在 `model/源文件STL/` 中。鼻腔、口腔、咽部、喉腔、软腭、会厌、声门、上食管括约肌（UES）及气流箭头为项目自建的示意几何，不是患者个体扫描数据。
+
+模型用于说明结构关系和气流方向，不用于诊断、治疗决策或生理数值验证。包含上述衍生网格的模型与渲染成果按同一许可分享；再次分发时请保留本署名、许可链接和修改说明。
+
+---
+
+## 交互演示：SGB 气流动态演示台
+
+![SGB 气流动态演示台预览](assets/interactive-preview.gif)
+
+报告配套模型支持口／鼻入口、吸气／呼气／呼吸循环、SBG 开关、镜头旋转缩放与平移，以及 WebM／GIF 录制。
+
+- [打开在线交互演示](https://zzzagreus.github.io/sgb-belching-report/)
+- [下载离线单文件交互版](offline/SGB气流动态演示台_离线单文件.html)：下载后用新版 Chrome 或 Edge 双击打开，不需要服务器。
+- [查看交互源码](app/)与[建模、动画制作文件](model/)。
+
+操作提示：绿色为正常吸气、蓝色为正常呼气；SBG 模式下红色为吸入食管、橙色为排出。左键旋转、滚轮缩放、右键平移；【手型移动】开启后左键平移。呼吸循环为 9 秒，单吸或单呼时隔肌保持对应状态。
+

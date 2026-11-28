@@ -9,8 +9,8 @@
 0. 正常健康的呼吸模型
 
 <div align="center">
-  <img src="图1.gif" alt="图1" width="49%" />
-  <img src="图2.gif" alt="图2" width="49%" />
+  <img src="report/图1.gif" alt="图1" width="49%" />
+  <img src="report/图2.gif" alt="图2" width="49%" />
 </div>
 <p align="center"><strong>正常呼吸示意图。</strong></p>
 
@@ -21,7 +21,7 @@
 1. 错误的呼吸模式
 
 <div align="center">
-  <img src="图3.gif" alt="图3：错误呼吸模式与SGB气流示意" width="72%" />
+  <img src="report/图3.gif" alt="图3：错误呼吸模式与SGB气流示意" width="72%" />
 </div>
 <p align="center"><strong>胃上嗳气（SGB）示意。</strong></p>
 
